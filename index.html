@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080706">
+  <meta name="description" content="LUCKYCASH — Jouez. Gagnez. Profitez.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>LUCKYCASH — Inscription</title>
+  <style>
+    :root{--bg:#080706;--panel:#11100d;--gold:#f7bd24;--gold2:#ffdf72;--muted:#b9b1a0;--line:#8f6818;--green:#36c86b}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#49300a 0,transparent 42%),linear-gradient(160deg,#090806,#030303 65%);color:#fff;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .shell{width:min(100% - 32px,510px);margin:0 auto;padding:24px 0 44px}
+    header{text-align:center;padding:14px 0 22px}
+    .crown{font-size:34px;line-height:1;color:var(--gold2);filter:drop-shadow(0 0 12px #e6a91e)}
+    .brand{font-weight:950;font-style:italic;font-size:clamp(35px,9vw,49px);letter-spacing:-2px;background:linear-gradient(100deg,#fff 8%,#f8d56b 38%,#e99b00 68%,#fff0a9);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 8px 30px #c68b2730}
+    .tagline{color:#eee5d4;font-size:14px;letter-spacing:.4px;margin-top:3px}
+    .install{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 17px;margin:8px 0 20px;border:1px solid #d69d20;border-radius:17px;background:linear-gradient(110deg,#241a08,#100e0a);box-shadow:0 0 22px #e6a91e20,inset 0 0 18px #d99b1710}
+    .install strong{display:block;font-size:14px}.install small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+    button{font:inherit;cursor:pointer}
+    .install-btn,.submit{border:0;border-radius:13px;color:#171006;font-weight:850;background:linear-gradient(180deg,#ffe17a,#f6b51a 58%,#d98b00);box-shadow:0 5px 18px #f2ad2540}
+    .install-btn{padding:11px 14px;white-space:nowrap;font-size:13px}
+    .card{border:1px solid #9b741f;border-radius:23px;background:linear-gradient(145deg,#17140e,#0b0a08 58%);padding:23px 20px;box-shadow:0 0 0 1px #e5b13a18,inset 0 0 30px #d99b1708,0 18px 50px #0009}
+    h1{font-size:24px;margin:0 0 7px;text-align:center;letter-spacing:-.5px}
+    .intro{text-align:center;color:#c8bfad;font-size:13px;line-height:1.5;margin:0 0 22px}
+    .field{margin:0 0 15px}
+    label{display:block;font-size:13px;font-weight:700;color:#f4e8ca;margin:0 0 8px}
+    .control{width:100%;min-height:51px;border:1px solid #6f5725;border-radius:13px;background:#0c0b09;color:#fff;padding:0 14px;display:flex;align-items:center;gap:11px;transition:.2s}
+    .control:focus-within,.country-trigger:focus-visible{border-color:var(--gold2);box-shadow:0 0 0 3px #eab52b24;outline:none}
+    input{width:100%;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:14px;min-width:0}
+    input::placeholder{color:#827b6d}
+    .field-icon{color:var(--gold);font-size:17px;width:20px;text-align:center}
+    .country-wrap{position:relative}
+    .country-trigger{width:100%;min-height:55px;border:1px solid #a27a22;border-radius:14px;background:linear-gradient(100deg,#19150d,#0c0b09);color:white;display:flex;align-items:center;gap:12px;padding:0 14px;text-align:left;box-shadow:inset 0 0 16px #eab52b0b}
+    .flag{font-size:23px;line-height:1}
+    .country-text{flex:1}.country-name{display:block;font-size:14px;font-weight:750}.country-sub{display:block;color:#a9a08f;font-size:11px;margin-top:3px}
+    .chevron{color:var(--gold);font-size:18px;transition:transform .2s}
+    .country-trigger[aria-expanded="true"] .chevron{transform:rotate(180deg)}
+    .country-menu{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 8px);padding:7px;border:1px solid #c4932b;border-radius:16px;background:#100e0a;box-shadow:0 18px 45px #000e,0 0 22px #d69d2020;display:none}
+    .country-menu.open{display:block;animation:pop .16s ease-out}
+    @keyframes pop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+    .country-option{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border:0;border-radius:10px;background:transparent;color:white;text-align:left}
+    .country-option:hover,.country-option[aria-selected="true"]{background:#35270e}
+    .country-option .details{flex:1}.country-option strong{display:block;font-size:13px}.country-option small{display:block;color:#a9a08f;margin-top:3px;font-size:11px}
+    .tick{color:var(--gold);font-weight:900}
+    .currency{min-height:48px;border:1px solid #55431e;border-radius:12px;background:#0c0b09;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#f7e4b4;font-size:14px}
+    .currency b{color:var(--gold2)}
+    .checks{display:grid;gap:10px;margin:18px 0}
+    .check{display:flex;align-items:flex-start;gap:10px;color:#c9c1b2;font-size:12px;line-height:1.45}
+    .check input{accent-color:#e9ad19;width:16px;height:16px;margin:1px 0 0;flex:0 0 16px}
+    .submit{width:100%;min-height:54px;font-size:16px;margin-top:4px}
+    .submit:active,.install-btn:active{transform:translateY(1px)}
+    .signin{text-align:center;color:#aaa18f;font-size:13px;margin:18px 0 0}
+    .signin a{color:var(--gold2);font-weight:750;text-decoration:none}
+    .secure{text-align:center;color:#8e8779;font-size:11px;margin-top:18px}
+    .secure span{color:var(--green)}
+    .notice{display:none;margin:0 0 14px;padding:11px 13px;border:1px solid #8b6b28;border-radius:11px;background:#201808;color:#f6dda0;font-size:12px;line-height:1.5}
+    .notice.show{display:block}
+    @media(max-width:390px){.shell{width:min(100% - 22px,510px)}.card{padding:20px 15px}.install{padding:12px}.install-btn{padding:10px;font-size:12px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="crown" aria-hidden="true">♛</div>
+      <div class="brand">LUCKYCASH</div>
+      <div class="tagline">Jouez. Gagnez. Profitez.</div>
+    </header>
+
+    <section class="install" aria-label="Installer l'application">
+      <div>
+        <strong>Emportez LUCKYCASH partout</strong>
+        <small>Installez l’application sur votre téléphone.</small>
+      </div>
+      <button class="install-btn" id="installBtn" type="button">↓ Installer</button>
+    </section>
+
+    <section class="card">
+      <h1>Créer un compte</h1>
+      <p class="intro">Rejoignez LUCKYCASH en quelques instants.<br>Choisissez votre pays pour commencer.</p>
+      <div class="notice" id="installNotice" role="status"></div>
+
+      <form id="signupForm">
+        <div class="field">
+          <label for="countryButton">Pays de résidence</label>
+          <div class="country-wrap">
+            <button class="country-trigger" id="countryButton" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="flag" id="selectedFlag">🇧🇫</span>
+              <span class="country-text"><span class="country-name" id="selectedName">Burkina Faso</span><span class="country-sub">Pays éligible</span></span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="country-menu" id="countryMenu" role="listbox" aria-label="Sélectionner un pays">
+              <button class="country-option" type="button" role="option" aria-selected="true" data-code="BF" data-name="Burkina Faso" data-flag="🇧🇫"><span class="flag">🇧🇫</span><span class="details"><strong>Burkina Faso</strong><small>Afrique de l’Ouest</small></span><span class="tick">✓</span></button>
+              <button class="country-option" type="button" role="option" aria-selected="false" data-code="BJ" data-name="Bénin" data-flag="🇧🇯"><span class="flag">🇧🇯</span><span class="details"><strong>Bénin</strong><small>Afrique de l’Ouest</small></span><span class="tick"></span></button>
+              <button class="country-option" type="button" role="option" aria-selected="false" data-code="TG" data-name="Togo" data-flag="🇹🇬"><span class="flag">🇹🇬</span><span class="details"><strong>Togo</strong><small>Afrique de l’Ouest</small></span><span class="tick"></span></button>
+              <button class="country-option" type="button" role="option" aria-selected="false" data-code="CI" data-name="Côte d’Ivoire" data-flag="🇨🇮"><span class="flag">🇨🇮</span><span class="details"><strong>Côte d’Ivoire</strong><small>Afrique de l’Ouest</small></span><span class="tick"></span></button>
+            </div>
+          </div>
+          <input type="hidden" id="countryCode" name="country_code" value="BF">
+        </div>
+
+        <div class="field">
+          <label>Devise du compte</label>
+          <div class="currency"><span>Franc CFA (UEMOA)</span><b>XOF</b></div>
+        </div>
+
+        <div class="field">
+          <label for="promo">Code promotionnel <span style="color:#8d8575;font-weight:400">(facultatif)</span></label>
+          <div class="control"><span class="field-icon">♔</span><input id="promo" name="promo_code" type="text" placeholder="Entrez votre code promo" autocomplete="off"></div>
+        </div>
+
+        <div class="checks">
+          <label class="check"><input type="checkbox" required><span>J’accepte la <a href="/confidentialite" style="color:#f3c34f">politique de confidentialité</a>.</span></label>
+          <label class="check"><input type="checkbox" required><span>J’accepte les <a href="/conditions" style="color:#f3c34f">conditions générales</a>.</span></label>
+          <label class="check"><input type="checkbox" required><span>Je confirme avoir 18 ans ou plus.</span></label>
+        </div>
+
+        <button class="submit" type="submit">Continuer l’inscription&nbsp; →</button>
+      </form>
+      <p class="signin">Vous avez déjà un compte ? <a href="/connexion">Se connecter</a></p>
+      <p class="secure"><span>●</span> Connexion sécurisée · Vos informations sont protégées</p>
+    </section>
+  </main>
+
+  <script>
+    const countryButton = document.getElementById('countryButton');
+    const countryMenu = document.getElementById('countryMenu');
+    const countryCode = document.getElementById('countryCode');
+    const selectedFlag = document.getElementById('selectedFlag');
+    const selectedName = document.getElementById('selectedName');
+    const options = [...document.querySelectorAll('.country-option')];
+
+    function closeCountries(){ countryMenu.classList.remove('open'); countryButton.setAttribute('aria-expanded','false'); }
+    countryButton.addEventListener('click', () => {
+      const open = countryMenu.classList.toggle('open');
+      countryButton.setAttribute('aria-expanded', String(open));
+    });
+    options.forEach(option => option.addEventListener('click', () => {
+      options.forEach(item => {
+        const active = item === option;
+        item.setAttribute('aria-selected', String(active));
+        item.querySelector('.tick').textContent = active ? '✓' : '';
+      });
+      countryCode.value = option.dataset.code;
+      selectedFlag.textContent = option.dataset.flag;
+      selectedName.textContent = option.dataset.name;
+      closeCountries();
+    }));
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.country-wrap')) closeCountries();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeCountries();
+    });
+
+    let installPrompt = null;
+    const installBtn = document.getElementById('installBtn');
+    const notice = document.getElementById('installNotice');
+    function showNotice(message){ notice.textContent = message; notice.classList.add('show'); }
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault();
+      installPrompt = event;
+      installBtn.textContent = '↓ Installer';
+    });
+    installBtn.addEventListener('click', async () => {
+      if (installPrompt) {
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+      } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+        showNotice('Pour installer LUCKYCASH sur iPhone : appuyez sur Partager dans Safari, puis sur « Sur l’écran d’accueil ».');
+      } else if (window.matchMedia('(display-mode: standalone)').matches) {
+        showNotice('LUCKYCASH est déjà installé sur cet appareil.');
+      } else {
+        showNotice('Si votre navigateur propose « Installer l’application » ou « Ajouter à l’écran d’accueil », sélectionnez cette option dans son menu.');
+      }
+    });
+    window.addEventListener('appinstalled', () => showNotice('LUCKYCASH a été installé avec succès.'));
+
+    document.getElementById('signupForm').addEventListener('submit', event => {
+      event.preventDefault();
+      showNotice('La page d’inscription est prête. La création réelle du compte sera activée après connexion du formulaire au service d’authentification LUCKYCASH.');
+    });
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
