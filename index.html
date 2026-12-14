@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080a">
+  <meta name="description" content="Créez votre compte joueur LUCKCASH en quelques secondes.">
+  <title>Inscription | LUCKCASH</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/luckcash.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/luckcash.svg">
+  <link rel="stylesheet" href="./css/index.css">
+</head>
+<body>
+  <!-- Étoile partagée par les drapeaux -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs><polygon id="flag-star" points="0,-4.2 0.94,-1.29 3.99,-1.3 1.52,0.49 2.47,3.4 0,1.6 -2.47,3.4 -1.52,0.49 -3.99,-1.3 -0.94,-1.29"/></defs>
+  </svg>
+
+  <main class="page">
+    <header class="brand">
+      <svg class="crown" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 36 L8 10 L22 22 L32 4 L42 22 L56 10 L60 36 Z" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d985"/><stop offset="1" stop-color="#b8862a"/></linearGradient></defs></svg>
+      <div class="wordmark">LUCK<span>CASH</span></div>
+      <p class="tagline">Jouez. Gagnez. Profitez.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="title">
+      <p class="eyebrow">Espace joueur</p>
+      <h1 id="title">Créer un compte</h1>
+      <p class="intro">Sélectionnez votre pays pour finaliser votre inscription. Vos identifiants sont générés automatiquement.</p>
+
+      <form id="signup-form" novalidate>
+        <fieldset class="countries">
+          <legend>Pays de résidence <b aria-hidden="true">*</b></legend>
+          <div class="country-grid" role="radiogroup" aria-label="Pays éligibles">
+
+            <label class="country">
+              <input type="radio" name="country_code" value="BF" checked>
+              <span class="card">
+                <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#EF2B2D"/><rect y="10" width="30" height="10" fill="#009E49"/><use href="#flag-star" transform="translate(15 10)" fill="#FCD116"/></svg>
+                <span class="name">Burkina Faso</span>
+                <span class="tick" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <label class="country">
+              <input type="radio" name="country_code" value="ML">
+              <span class="card">
+                <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#14B53A"/><rect x="10" width="10" height="20" fill="#FCD116"/><rect x="20" width="10" height="20" fill="#CE1126"/></svg>
+                <span class="name">Mali</span>
+                <span class="tick" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <label class="country">
+              <input type="radio" name="country_code" value="BJ">
+              <span class="card">
+                <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="12" height="20" fill="#008751"/><rect x="12" width="18" height="10" fill="#FCD116"/><rect x="12" y="10" width="18" height="10" fill="#E8112D"/></svg>
+                <span class="name">Bénin</span>
+                <span class="tick" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <label class="country">
+              <input type="radio" name="country_code" value="TG">
+              <span class="card">
+                <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#006A4E"/><rect y="4" width="30" height="4" fill="#FFCE00"/><rect y="12" width="30" height="4" fill="#FFCE00"/><rect width="12" height="12" fill="#D21034"/><use href="#flag-star" transform="translate(6 6) scale(.78)" fill="#fff"/></svg>
+                <span class="name">Togo</span>
+                <span class="tick" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <label class="country">
+              <input type="radio" name="country_code" value="CI">
+              <span class="card">
+                <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#F77F00"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#009E60"/></svg>
+                <span class="name">Côte d’Ivoire</span>
+                <span class="tick" aria-hidden="true"></span>
+              </span>
+            </label>
+
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="currency">Devise <b aria-hidden="true">*</b></label>
+          <div class="select-wrap">
+            <select id="currency" name="currency_code" required>
+              <option value="XOF" selected>Franc CFA (XOF)</option>
+            </select>
+          </div>
+          <p class="hint">Le franc CFA (XOF) est actuellement la seule devise disponible.</p>
+        </div>
+
+        <aside class="bonus" aria-label="Offre de bienvenue">
+          <div class="bonus-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 1 1 0-5c2.5 0 4 2.5 4 5zm0 0h4a2.5 2.5 0 1 0 0-5c-2.5 0-4 2.5-4 5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div><strong>Bonus de bienvenue 100 %</strong><span>sur votre premier dépôt · conditions applicables</span></div>
+        </aside>
+
+        <div class="consents">
+          <label class="check"><input type="checkbox" id="terms" required><span>J’accepte les <a href="./conditions-generales.html" target="_blank" rel="noopener">conditions générales</a>.</span></label>
+          <label class="check"><input type="checkbox" id="privacy" required><span>J’accepte la <a href="./confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+          <label class="check"><input type="checkbox" id="age" required><span>Je confirme avoir 18 ans ou plus.</span></label>
+        </div>
+
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <button id="submit-btn" class="primary" type="submit">Créer mon compte</button>
+        <p class="login-link">Vous avez déjà un compte ? <a href="./connexion.html">Se connecter</a></p>
+      </form>
+
+      <section id="success" class="success" hidden aria-live="polite">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2>Inscription réussie</h2>
+        <p>Conservez soigneusement ces identifiants. Le mot de passe ne sera affiché qu’une seule fois.</p>
+        <div class="credential"><span>Identifiant joueur</span><strong id="player-id"></strong></div>
+        <div class="credential">
+          <span>Mot de passe</span>
+          <div class="pwd-row"><strong id="player-password" data-masked="true"></strong><button id="toggle-pwd" type="button" class="link-btn">Afficher</button></div>
+        </div>
+        <button id="copy-credentials" type="button" class="primary">Copier mes identifiants</button>
+        <p id="copy-status" class="hint" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <ul class="trust" aria-label="Nos engagements">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5L15.5 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Connexion sécurisée</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Jeux rapides</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v5H4zM17 14h3v5h-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Assistance</li>
+    </ul>
+
+    <footer>
+      <p>Jouer comporte des risques : jouez de manière responsable. Réservé aux personnes majeures.</p>
+      <p>© LUCKCASH</p>
+    </footer>
+  </main>
+
+  <aside id="install-card" class="install-card" hidden>
+    <div class="install-copy"><strong>Installer LUCKCASH</strong><span>Ajoutez l’application à votre écran d’accueil.</span></div>
+    <button id="install-btn" type="button" class="primary small">Installer</button>
+    <button id="install-close" type="button" class="close" aria-label="Fermer">×</button>
+    <p id="ios-help" hidden>Sur iPhone : appuyez sur Partager, puis « Sur l’écran d’accueil ».</p>
+  </aside>
+
+  <script src="./js/index.js" defer></script>
+</body>
+</html>
