@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="description" content="Créez votre compte LUCKCASH et recevez 100 % de bonus sur votre premier dépôt.">
+<title>Inscription — LUCKCASH</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/css/inscription.css">
+</head>
+<body>
+<main class="page">
+  <img class="logo" src="/icons/logo.svg" alt="LUCKCASH" width="260" height="95">
+  <p class="tagline">Jouez. Gagnez. Profitez.</p>
+
+  <section id="signup-view" class="card" aria-labelledby="page-title">
+    <h1 id="page-title">Créer un compte</h1>
+    <div class="bonus">
+      <span class="bonus-pct">100 %</span>
+      <span>de bonus de bienvenue<br>sur votre premier dépôt</span>
+    </div>
+
+    <form id="signup-form" novalidate>
+      <div class="row">
+        <div class="field"><label for="country">Pays</label>
+          <select id="country" name="country_code" required>
+            <option value="BF" selected>Burkina Faso</option><option value="ML">Mali</option>
+            <option value="BJ">Bénin</option><option value="TG">Togo</option><option value="CI">Côte d’Ivoire</option>
+          </select></div>
+        <div class="field"><label for="currency">Devise</label>
+          <input id="currency" value="Franc CFA (XOF)" readonly tabindex="-1"></div>
+      </div>
+
+      <label for="email">Adresse e-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="exemple@email.com" required>
+
+      <label for="password">Mot de passe</label>
+      <div class="pw">
+        <input id="password" type="password" autocomplete="new-password" minlength="8" maxlength="64" placeholder="8 caractères minimum" required>
+        <button type="button" class="eye" data-target="password" aria-label="Afficher le mot de passe">Afficher</button>
+      </div>
+
+      <label for="confirm-password">Confirmer le mot de passe</label>
+      <div class="pw">
+        <input id="confirm-password" type="password" autocomplete="new-password" minlength="8" maxlength="64" placeholder="Répétez le mot de passe" required>
+        <button type="button" class="eye" data-target="confirm-password" aria-label="Afficher la confirmation">Afficher</button>
+      </div>
+
+      <label for="promo">Code promo <span class="opt">(facultatif)</span></label>
+      <input id="promo" name="promo_code" maxlength="20" autocapitalize="characters" placeholder="Entrez un code promo">
+
+      <label class="check"><input type="checkbox" id="age" required><span>J’ai plus de 18 ans</span></label>
+      <label class="check"><input type="checkbox" id="terms" required><span>J’accepte les Conditions générales et la Politique de confidentialité</span></label>
+
+      <p id="form-message" class="message" role="status" aria-live="polite"></p>
+      <button id="submit-button" class="cta" type="submit">Créer mon compte</button>
+    </form>
+
+    <p class="login-link">Déjà inscrit ? <a href="/connexion.html">Se connecter</a></p>
+    <button id="install-button" class="ghost" type="button" hidden>Installer l’application</button>
+    <p id="install-help" class="install-help" hidden></p>
+  </section>
+
+  <section id="success-view" class="card success" hidden aria-live="polite">
+    <div class="tick" aria-hidden="true">✔</div>
+    <h2>Inscription réussie</h2>
+    <p>Votre compte est créé. Conservez votre identifiant joueur :</p>
+    <div class="idbox"><span id="player-id">—</span><button id="copy-id" type="button" class="ghost small">Copier</button></div>
+    <p class="tip">Complétez votre profil avant de déposer pour profiter de votre bonus.</p>
+    <a class="cta" href="/connexion.html">Accéder à mon compte</a>
+  </section>
+
+  <p class="legal">Jeu réservé aux personnes majeures. Jouez de façon responsable.</p>
+  <footer>© <span id="year"></span> LUCKCASH</footer>
+</main>
+<script src="/js/inscription.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".35" stop-color="#F7C948"/><stop offset=".7" stop-color="#D99A12"/><stop offset="1" stop-color="#9A6208"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#E4E4E4"/><stop offset="1" stop-color="#9C9C9C"/></linearGradient>
+</defs>
+<g transform="translate(50,0)"><path d="M330 122 L312 58 L356 88 L400 36 L444 88 L488 58 L470 122Z" fill="url(#g)" stroke="#8A5A06" stroke-width="2" stroke-linejoin="round"/>
+<rect x="328" y="122" width="144" height="16" rx="5" fill="url(#g)" stroke="#8A5A06" stroke-width="2"/>
+<circle cx="312" cy="52" r="9" fill="url(#g)"/><circle cx="400" cy="30" r="10" fill="url(#g)"/><circle cx="488" cy="52" r="9" fill="url(#g)"/><circle cx="400" cy="100" r="7" fill="#C0392B"/></g>
+<text x="450" y="265" text-anchor="middle" font-family="Montserrat,'Arial Black',Arial,sans-serif" font-size="108" font-weight="900" font-style="italic" letter-spacing="-3"><tspan fill="url(#s)">LUCK</tspan><tspan fill="url(#g)">CASH</tspan></text>
+<path d="M190 292 Q450 322 710 284 Q460 306 190 292Z" fill="url(#g)"/>
+</svg>
