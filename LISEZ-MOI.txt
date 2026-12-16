@@ -1,15 +1,4 @@
-LUCKYCASH — Page d'accueil
-
-Fichier : accueil.html
-
-Installation :
-- Placez accueil.html dans le même dossier que connexion.html.
-- La page lit la session Supabase existante et affiche available_balance_xof depuis la table wallets.
-- Le bouton + pointe vers recharge.html.
-- Les cartes de jeux utilisent spin.png, dice.png et slot.png : placez ces trois images dans le même dossier que accueil.html. Elles pointent vers lucky-spin.html, lucky-dice.html et lucky-slot.html.
-- Les images des jeux sont spin.png, dice.png et slot.png : placez-les dans le même dossier que accueil.html.
-- La navigation (icônes vectorielles, Portefeuille dans un cercle central) pointe vers portefeuille.html et profil.html.
-
-À noter :
-Les pages recharge.html, portefeuille.html, profil.html et les trois pages de jeu doivent être créées séparément si elles ne sont pas déjà présentes.
-La page d'accueil n'a pas été déployée ni testée sur le site en production.
+Page LUCKY SPIN LUCKYCASH
+Copier lucky-spin.html dans le même dossier que accueil.html, connexion.html et les autres pages.
+Chaque multiplicateur (2x, 3x, 5x, 7x, 10x, 20x) a sa propre mise indépendante ; la mise totale est la somme des mises.
+Le jeu réel est volontairement désactivé tant que les multiplicateurs et probabilités ne sont pas alignés dans le moteur Supabase.
