@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F1B2D">
+  <meta name="description" content="Créez votre compte LUCKYCASH et rejoignez votre espace de jeux.">
+  <title>Créer un compte | LUCKYCASH</title>
+  <link rel="icon" type="image/svg+xml" href="luckycash-icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LUCKYCASH">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#0F1B2D;--navy2:#14243b;--gold:#FFC83D;--green:#2ECC40;--white:#fff;--muted:#aab5c5;--line:rgba(255,255,255,.12);--panel:rgba(17,31,50,.88)}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--white);font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 78% 18%,rgba(255,200,61,.13),transparent 29%),radial-gradient(ellipse at 12% 85%,rgba(46,204,64,.08),transparent 30%),linear-gradient(135deg,#091321,#0F1B2D 52%,#101e31);display:flex;align-items:center;justify-content:center;padding:28px 16px;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+    .shell{position:relative;width:min(1080px,100%);display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:rgba(10,21,36,.62);box-shadow:0 28px 90px rgba(0,0,0,.42);backdrop-filter:blur(18px)}
+    .brand-side{padding:52px 48px;display:flex;flex-direction:column;justify-content:space-between;min-height:700px;background:linear-gradient(155deg,rgba(255,200,61,.09),transparent 38%),linear-gradient(0deg,rgba(5,13,23,.2),rgba(5,13,23,.2))}
+    .logo{width:min(245px,80%);height:auto;object-fit:contain;object-position:left center}
+    .brand-copy{max-width:420px;margin:auto 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:22px;height:2px;background:var(--gold);border-radius:2px}
+    h1,h2,p{margin-top:0}
+    .brand-copy h1{font:800 clamp(34px,4vw,52px)/1.08 Manrope,sans-serif;letter-spacing:-1.8px;margin:18px 0}
+    .brand-copy h1 span{color:var(--gold)}
+    .brand-copy p{color:#bdc7d5;line-height:1.8;font-size:15px;max-width:390px}
+    .perks{display:grid;gap:15px;margin-top:32px}
+    .perk{display:flex;align-items:center;gap:12px;color:#e6ebf2;font-size:13px}
+    .perk-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--gold);background:rgba(255,200,61,.11);border:1px solid rgba(255,200,61,.18);font-size:15px}
+    .brand-foot{font-size:11px;color:#77869a;letter-spacing:.2px}
+    .form-side{padding:48px 52px;background:linear-gradient(145deg,rgba(20,36,59,.96),rgba(12,25,42,.96))}
+    .mobile-logo{display:none}
+    .form-heading{margin-bottom:28px}
+    .form-heading .eyebrow{font-size:10px}
+    .form-heading h2{font:800 30px/1.2 Manrope,sans-serif;letter-spacing:-.8px;margin:12px 0 8px}
+    .form-heading p{color:var(--muted);font-size:13px;margin:0}
+    label{display:block;font-size:12px;font-weight:700;color:#dce3ec;margin:0 0 8px}
+    .field{margin-bottom:17px}
+    input,select{width:100%;height:49px;border-radius:12px;border:1px solid rgba(255,255,255,.13);background:rgba(5,14,26,.52);color:white;padding:0 14px;font:500 14px "DM Sans",sans-serif;outline:none;transition:.2s}
+    input::placeholder{color:#718096}
+    input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,200,61,.10)}
+    select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23FFC83D' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
+    select option{background:#14243b;color:white}
+    .input-wrap{position:relative}
+    .input-wrap input{padding-right:44px}
+    .field-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#8290a3;font-size:15px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .hint{font-size:11px;color:#8290a3;line-height:1.5;margin:7px 0 0}
+    .terms{display:flex;gap:10px;align-items:flex-start;color:#aeb9c8;font-size:11px;line-height:1.55;margin:5px 0 20px}
+    .terms input{width:16px;height:16px;min-width:16px;margin:1px 0 0;accent-color:var(--gold)}
+    .terms a,.login-link a{color:var(--gold);text-decoration:none}
+    .terms a:hover,.login-link a:hover{text-decoration:underline}
+    .submit{width:100%;height:52px;border:0;border-radius:13px;background:linear-gradient(135deg,#ffda70,#FFC83D 52%,#e9a914);color:#1b2430;font:800 14px Manrope,sans-serif;letter-spacing:.2px;cursor:pointer;box-shadow:0 9px 25px rgba(255,200,61,.19);transition:transform .18s,filter .18s}
+    .submit:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .submit:disabled{opacity:.65;cursor:wait;transform:none}
+    .login-link{text-align:center;margin:19px 0 0;color:#9eabba;font-size:12px}
+    .notice{display:none;padding:12px 14px;border-radius:11px;font-size:12px;line-height:1.5;margin-bottom:16px}
+    .notice.error{display:block;background:rgba(255,91,91,.1);border:1px solid rgba(255,91,91,.25);color:#ffb1b1}
+    .notice.info{display:block;background:rgba(255,200,61,.09);border:1px solid rgba(255,200,61,.22);color:#ffe09a}
+    .secure-note{display:flex;justify-content:center;align-items:center;gap:7px;color:#748399;font-size:10px;margin-top:22px}
+    .secure-note span{color:var(--green)}
+    .overlay{position:fixed;inset:0;background:rgba(2,8,16,.78);backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+    .overlay.show{display:flex}
+    .modal{width:min(470px,100%);border:1px solid rgba(255,200,61,.3);border-radius:23px;background:linear-gradient(155deg,#192c45,#0e1b2e);box-shadow:0 30px 100px rgba(0,0,0,.6);padding:32px;text-align:center;animation:pop .25s ease-out}
+    @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+    .success-mark{width:62px;height:62px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:rgba(46,204,64,.13);border:1px solid rgba(46,204,64,.35);color:var(--green);font-size:28px}
+    .modal h2{font:800 25px Manrope,sans-serif;margin:0 0 8px}
+    .modal>p{color:#aeb9c8;font-size:13px;line-height:1.6;margin-bottom:22px}
+    .credential{padding:14px 15px;border-radius:13px;text-align:left;background:rgba(4,12,23,.55);border:1px solid rgba(255,255,255,.1);margin:10px 0}
+    .credential small{display:block;color:#8d9bb0;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+    .credential-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .credential strong{font:800 19px Manrope,sans-serif;letter-spacing:1px;color:var(--gold);overflow-wrap:anywhere}
+    .copy{border:1px solid rgba(255,200,61,.25);background:rgba(255,200,61,.08);color:var(--gold);border-radius:8px;padding:7px 10px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap}
+    .warning{font-size:11px!important;color:#ffe09a!important;margin:15px 0 18px!important}
+    .continue{width:100%;height:49px;border:0;border-radius:12px;background:var(--gold);color:#1b2430;font:800 13px Manrope,sans-serif;cursor:pointer}
+    .modal-foot{font-size:10px;color:#748399;margin:13px 0 0}
+
+    .picker-btn{width:100%;height:49px;display:flex;align-items:center;gap:11px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.13);background:rgba(5,14,26,.52);color:#fff;font:500 14px "DM Sans",sans-serif;cursor:pointer;text-align:left;transition:.2s}
+    .picker-btn:hover{border-color:rgba(255,200,61,.4)}
+    .picker-btn:focus-visible,.picker-btn.open{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,200,61,.10)}
+    .picker-btn .ph{color:#718096}
+    .picker-btn .txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .picker-btn .chev{color:var(--gold);flex:none}
+    .flag{width:30px;height:20px;flex:none;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+    .flag-empty{width:30px;height:20px;flex:none;border-radius:4px;border:1px dashed rgba(255,255,255,.22)}
+    .picker{position:fixed;inset:0;z-index:30;display:none}
+    .picker.show{display:block}
+    .picker-backdrop{position:absolute;inset:0;background:rgba(2,8,16,.72);backdrop-filter:blur(7px);animation:fade .2s}
+    .picker-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));max-height:min(620px,86vh);display:flex;flex-direction:column;border:1px solid rgba(255,200,61,.25);border-radius:22px;background:linear-gradient(155deg,#192c45,#0e1b2e);box-shadow:0 30px 100px rgba(0,0,0,.6);animation:pickIn .22s ease-out;overflow:hidden}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+    @keyframes pickIn{from{opacity:0;transform:translate(-50%,-48%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%)}}
+    @keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+    .grab{display:none;width:42px;height:4px;border-radius:4px;background:rgba(255,255,255,.22);margin:10px auto 0}
+    .picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 22px 14px}
+    .picker-head h3{font:800 19px Manrope,sans-serif;margin:0 0 4px;letter-spacing:-.3px}
+    .picker-head p{margin:0;color:var(--muted);font-size:12px}
+    .picker-x{width:34px;height:34px;flex:none;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#c9d3e0;cursor:pointer;font-size:14px}
+    .picker-x:hover{background:rgba(255,255,255,.09)}
+    .picker-search{position:relative;margin:0 22px 12px}
+    .picker-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8290a3}
+    .picker-search input{padding-left:42px;height:46px}
+    .picker-list{list-style:none;margin:0;padding:0 12px 8px;overflow-y:auto;flex:1}
+    .opt{width:100%;display:flex;align-items:center;gap:13px;padding:12px 12px;border:1px solid transparent;border-radius:14px;background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:.15s}
+    .opt:hover,.opt:focus-visible{outline:0;background:rgba(255,255,255,.06)}
+    .opt.sel{background:rgba(255,200,61,.09);border-color:rgba(255,200,61,.3)}
+    .opt .flag{width:38px;height:26px;border-radius:5px}
+    .opt-main{flex:1;min-width:0}
+    .opt-main b{display:block;font:700 14px "DM Sans",sans-serif}
+    .opt-main small{display:block;color:#8d9bb0;font-size:11px;margin-top:2px}
+    .opt .tick{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#1b2430;background:var(--gold);opacity:0}
+    .opt.sel .tick{opacity:1}
+    .picker-empty{padding:30px 22px;text-align:center;color:#8d9bb0;font-size:13px}
+    .picker-foot{display:flex;align-items:center;gap:8px;padding:13px 22px;border-top:1px solid var(--line);color:#748399;font-size:11px}
+    .install{position:fixed;z-index:25;top:16px;right:16px;width:min(380px,calc(100% - 32px));display:none;align-items:center;gap:13px;padding:14px;border-radius:18px;border:1px solid rgba(255,200,61,.3);background:linear-gradient(155deg,rgba(25,44,69,.98),rgba(14,27,46,.98));box-shadow:0 18px 60px rgba(0,0,0,.55);backdrop-filter:blur(14px)}
+    .install.show{display:flex;animation:drop .4s cubic-bezier(.2,.9,.3,1.1)}
+    @keyframes drop{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+    .install img{width:48px;height:48px;border-radius:12px;flex:none}
+    .install-txt{flex:1;min-width:0}
+    .install-txt b{display:block;font:800 14px Manrope,sans-serif;margin-bottom:3px}
+    .install-txt span{display:block;color:var(--muted);font-size:11.5px;line-height:1.45}
+    .install-act{display:flex;gap:8px;margin-top:10px}
+    .install-act button{height:34px;border-radius:9px;font:800 12px Manrope,sans-serif;cursor:pointer;padding:0 14px}
+    .btn-gold{border:0;background:linear-gradient(135deg,#ffda70,#FFC83D 52%,#e9a914);color:#1b2430}
+    .btn-ghost{border:1px solid var(--line);background:transparent;color:#c9d3e0}
+    .steps{text-align:left;margin:0 0 20px;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+    .steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;color:#d5dce6;font-size:13px;line-height:1.5}
+    .steps li:before{content:counter(s);width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,200,61,.14);color:var(--gold);font:800 12px Manrope,sans-serif}
+    @media(max-width:640px){
+      .picker-card{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:82vh;border-radius:24px 24px 0 0;border-bottom:0;animation:sheetIn .28s cubic-bezier(.2,.8,.2,1)}
+      .grab{display:block}
+      .install{top:12px;right:12px;left:12px;width:auto}
+    }
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    @media(max-width:850px){.shell{max-width:560px;grid-template-columns:1fr}.brand-side{display:none}.form-side{padding:34px 30px}.mobile-logo{display:block;width:190px;max-height:62px;object-fit:contain;object-position:left;margin:0 0 28px}}
+    @media(max-width:480px){body{padding:0;align-items:stretch}.shell{border:0;border-radius:0;min-height:100vh}.form-side{padding:27px 22px 35px}.form-heading h2{font-size:27px}.two{grid-template-columns:1fr;gap:0}.modal{padding:26px 20px}.credential strong{font-size:16px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="brand-side">
+      <img class="logo" src="luckycash-logo.svg" alt="LUCKYCASH">
+      <div class="brand-copy">
+        <div class="eyebrow">Bienvenue dans votre univers</div>
+        <h1>Le jeu prend une nouvelle <span>dimension.</span></h1>
+        <p>Créez votre compte LUCKYCASH en quelques instants et retrouvez vos jeux, votre portefeuille et votre espace personnel au même endroit.</p>
+        <div class="perks">
+          <div class="perk"><span class="perk-icon">✦</span> Un compte personnel sécurisé</div>
+          <div class="perk"><span class="perk-icon">◈</span> Votre identifiant LUCKYCASH unique</div>
+          <div class="perk"><span class="perk-icon">⌁</span> Une expérience pensée pour mobile</div>
+        </div>
+      </div>
+      <div class="brand-foot">© <span id="year"></span> LUCKYCASH · Tous droits réservés</div>
+    </section>
+
+    <section class="form-side">
+      <img class="mobile-logo" src="luckycash-logo.svg" alt="LUCKYCASH">
+      <div class="form-heading">
+        <div class="eyebrow">Créer votre compte</div>
+        <h2>Rejoignez LUCKYCASH</h2>
+        <p>Renseignez les informations ci-dessous pour commencer.</p>
+      </div>
+      <div id="notice" class="notice" role="alert" aria-live="polite"></div>
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="email">Adresse email</label>
+          <div class="input-wrap"><input id="email" name="email" type="email" placeholder="exemple@email.com" autocomplete="email" required><span class="field-icon">✉</span></div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="countryBtn">Pays de résidence</label>
+            <input type="hidden" id="country" name="country">
+            <button type="button" class="picker-btn" id="countryBtn" aria-haspopup="dialog" aria-controls="picker">
+              <span class="flag-empty" id="btnFlag"></span><span class="txt ph" id="btnTxt">Choisir un pays</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <div class="field">
+            <label for="currency">Devise du compte</label>
+            <input id="currency" value="Franc CFA (XOF)" readonly aria-readonly="true">
+          </div>
+        </div>
+        <div class="field">
+          <label for="promo">Code promotionnel <span style="color:#8290a3;font-weight:500">(facultatif)</span></label>
+          <input id="promo" name="promo" type="text" placeholder="Saisir un code si vous en avez un" autocomplete="off" maxlength="40">
+        </div>
+        <label class="terms"><input id="accept" type="checkbox" required><span>J'accepte les <a href="conditions.html" target="_blank" rel="noopener">conditions d'utilisation</a> et confirme avoir l'âge légal requis dans mon pays.</span></label>
+        <button class="submit" id="submitBtn" type="submit">Créer mon compte <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="login-link">Vous avez déjà un compte ? <a href="connexion.html">Se connecter</a></p>
+      <div class="secure-note"><span>●</span> Connexion sécurisée · Données protégées</div>
+    </section>
+  </main>
+
+  <div class="picker" id="picker" aria-hidden="true">
+    <div class="picker-backdrop" data-close></div>
+    <div class="picker-card" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <div class="grab"></div>
+      <div class="picker-head">
+        <div><h3 id="pickerTitle">Pays de résidence</h3><p>Sélectionnez le pays où vous résidez.</p></div>
+        <button class="picker-x" type="button" data-close aria-label="Fermer">✕</button>
+      </div>
+      <div class="picker-search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="pickerSearch" type="search" placeholder="Rechercher un pays" autocomplete="off" aria-label="Rechercher un pays">
+      </div>
+      <ul class="picker-list" id="pickerList" role="listbox"></ul>
+      <div class="picker-empty" id="pickerEmpty" hidden>Aucun pays ne correspond à votre recherche.</div>
+      <div class="picker-foot"><span style="color:var(--green)">●</span> Service disponible uniquement dans les pays listés.</div>
+    </div>
+  </div>
+
+  <aside class="install" id="installBanner" role="dialog" aria-label="Installer l'application LUCKYCASH">
+    <img src="luckycash-icon.svg" alt="">
+    <div class="install-txt">
+      <b>Installer LUCKYCASH</b>
+      <span>Accédez à votre compte en un geste, directement depuis votre écran d'accueil.</span>
+      <div class="install-act"><button class="btn-gold" id="installYes" type="button">Installer</button><button class="btn-ghost" id="installLater" type="button">Plus tard</button></div>
+    </div>
+  </aside>
+
+  <div class="overlay" id="installHelp" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal">
+      <h2 id="helpTitle">Installer LUCKYCASH</h2>
+      <p>Ajoutez l'application à votre écran d'accueil en quelques secondes.</p>
+      <ol class="steps" id="helpSteps"></ol>
+      <button class="continue" id="helpOk" type="button">Compris</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="successOverlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal">
+      <div class="success-mark">✓</div>
+      <h2 id="successTitle">Compte créé avec succès !</h2>
+      <p>Bienvenue chez LUCKYCASH. Voici vos identifiants personnels. Conservez-les avant de continuer.</p>
+      <div class="credential">
+        <small>Votre ID LUCKYCASH</small>
+        <div class="credential-row"><strong id="newId">—</strong><button class="copy" type="button" data-copy="newId">Copier</button></div>
+      </div>
+      <div class="credential">
+        <small>Votre mot de passe initial</small>
+        <div class="credential-row"><strong id="newPassword">••••••••</strong><button class="copy" type="button" data-copy="newPassword">Copier</button></div>
+      </div>
+      <p class="warning">Important : ce mot de passe initial ne sera affiché qu'une seule fois. Notez-le dans un endroit sûr.</p>
+      <button class="continue" id="continueBtn" type="button">OK, continuer vers l'accueil</button>
+      <div class="modal-foot">Votre session sera conservée sur cet appareil.</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Configuration publique du projet LUCKYCASH. La clé publishable peut être utilisée dans le navigateur.
+    const SUPABASE_URL = "https://eglyhdqyylhsnnwsqepq.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fqvTa5v7mkA9HW6xCsQhQg_LFsDybcS";
+    const HOME_PAGE = "accueil.html";
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+    });
+
+    const form = document.getElementById("registerForm");
+    const notice = document.getElementById("notice");
+    const submitBtn = document.getElementById("submitBtn");
+    const overlay = document.getElementById("successOverlay");
+    let redirectReady = false;
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function showNotice(message, kind="error") {
+      notice.textContent = message;
+      notice.className = "notice " + kind;
+      notice.style.display = "block";
+    }
+    function clearNotice() {
+      notice.textContent = "";
+      notice.className = "notice";
+      notice.style.display = "none";
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearNotice();
+
+      const email = document.getElementById("email").value.trim();
+      const country = document.getElementById("country").value;
+      const promo = document.getElementById("promo").value.trim();
+      const accepted = document.getElementById("accept").checked;
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showNotice("Veuillez saisir une adresse email valide.");
+      if (!country) return showNotice("Veuillez choisir votre pays de résidence.");
+      if (!accepted) return showNotice("Veuillez accepter les conditions d'utilisation pour continuer.");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Création de votre compte…";
+
+      try {
+        const { data, error } = await supabaseClient.functions.invoke("luckycash-register", {
+          body: { email, country_code: country, promo_code: promo || null }
+        });
+
+        if (error) {
+          let message = "L'inscription n'a pas pu aboutir. Veuillez réessayer.";
+          try {
+            const context = error.context;
+            if (context && typeof context.json === "function") {
+              const body = await context.json();
+              if (body && body.error) message = body.error;
+            }
+          } catch (_) {}
+          throw new Error(message);
+        }
+        if (!data || !data.session || !data.luckycash_id || !data.initial_password) {
+          throw new Error((data && data.error) || "La réponse du serveur est incomplète. Contactez le support avant de recommencer.");
+        }
+
+        const { error: sessionError } = await supabaseClient.auth.setSession({
+          access_token: data.session.access_token,
+          refresh_token: data.session.refresh_token
+        });
+        if (sessionError) throw new Error("Votre compte a été créé, mais la session n'a pas pu être ouverte. Utilisez vos identifiants pour vous connecter.");
+
+        document.getElementById("newId").textContent = data.luckycash_id;
+        document.getElementById("newPassword").textContent = data.initial_password;
+        overlay.classList.add("show");
+        redirectReady = true;
+        document.getElementById("continueBtn").focus();
+      } catch (err) {
+        showNotice(err.message || "Une erreur est survenue. Veuillez réessayer.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Créer mon compte <span aria-hidden="true">→</span>';
+      }
+    });
+
+    document.querySelectorAll("[data-copy]").forEach(button => {
+      button.addEventListener("click", async () => {
+        const text = document.getElementById(button.dataset.copy).textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = button.textContent;
+          button.textContent = "Copié !";
+          setTimeout(() => button.textContent = old, 1300);
+        } catch (_) {
+          showNotice("La copie automatique n'est pas disponible sur ce navigateur. Sélectionnez l'identifiant pour le copier.", "info");
+        }
+      });
+    });
+
+    document.getElementById("continueBtn").addEventListener("click", () => {
+      if (redirectReady) window.location.assign(HOME_PAGE);
+    });
+
+    // Le clic extérieur ne ferme pas la fenêtre : les identifiants doivent être conservés avant la redirection.
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && overlay.classList.contains("show")) event.preventDefault();
+    });
+  </script>
+
+  <script>
+  (function(){
+    var F={
+      BF:'<rect width="30" height="10" fill="#EF2B2D"/><rect y="10" width="30" height="10" fill="#009E49"/><path d="M15 4.2l1.7 5.1h5.3l-4.3 3.1 1.6 5-4.3-3.1-4.3 3.1 1.6-5-4.3-3.1h5.3z" fill="#FCD116"/>',
+      BJ:'<rect width="30" height="20" fill="#E8112D"/><rect width="12" height="20" fill="#008751"/><rect x="12" width="18" height="10" fill="#FCD116"/>',
+      TG:'<rect width="30" height="20" fill="#006A4E"/><rect y="4" width="30" height="4" fill="#FFCE00"/><rect y="12" width="30" height="4" fill="#FFCE00"/><rect width="12" height="12" fill="#D21034"/><path d="M6 2.8l1.1 3.3h3.5l-2.8 2 1.1 3.3L6 9.4l-2.9 2 1.1-3.3-2.8-2h3.5z" fill="#fff"/>',
+      CI:'<rect width="10" height="20" fill="#F77F00"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#009E60"/>'
+    };
+    var C=[{c:"BF",n:"Burkina Faso"},{c:"BJ",n:"Bénin"},{c:"CI",n:"Côte d’Ivoire"},{c:"TG",n:"Togo"}];
+    var flag=function(c){return '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">'+F[c]+'</svg>'};
+    var norm=function(s){return s.normalize("NFD").replace(/[\u0300-\u036f’']/g,"").toLowerCase()};
+    var $=function(i){return document.getElementById(i)};
+    var picker=$("picker"),list=$("pickerList"),search=$("pickerSearch"),btn=$("countryBtn"),hidden=$("country"),empty=$("pickerEmpty");
+
+    function render(q){
+      q=norm(q||"");var n=0;list.innerHTML="";
+      C.forEach(function(x){
+        if(q&&norm(x.n).indexOf(q)<0)return;n++;
+        var li=document.createElement("li"),b=document.createElement("button");
+        b.type="button";b.className="opt"+(hidden.value===x.c?" sel":"");b.setAttribute("role","option");b.setAttribute("aria-selected",hidden.value===x.c);b.dataset.code=x.c;
+        b.innerHTML=flag(x.c)+'<span class="opt-main"><b>'+x.n+'</b><small>Franc CFA · XOF</small></span><span class="tick">✓</span>';
+        li.appendChild(b);list.appendChild(li);
+      });
+      empty.hidden=n>0;
+    }
+    function open(){render("");search.value="";picker.classList.add("show");picker.setAttribute("aria-hidden","false");btn.classList.add("open");document.body.style.overflow="hidden";setTimeout(function(){search.focus()},60)}
+    function close(){picker.classList.remove("show");picker.setAttribute("aria-hidden","true");btn.classList.remove("open");document.body.style.overflow="";btn.focus()}
+    function pick(code){
+      var x=C.filter(function(y){return y.c===code})[0];if(!x)return;
+      hidden.value=code;
+      $("btnFlag").outerHTML=flag(code).replace('class="flag"','class="flag" id="btnFlag"');
+      var t=$("btnTxt");t.textContent=x.n;t.classList.remove("ph");
+      close();
+    }
+    btn.addEventListener("click",open);
+    picker.addEventListener("click",function(e){
+      if(e.target.closest("[data-close]"))return close();
+      var o=e.target.closest(".opt");if(o)pick(o.dataset.code);
+    });
+    search.addEventListener("input",function(){render(search.value)});
+    document.addEventListener("keydown",function(e){
+      if(!picker.classList.contains("show"))return;
+      if(e.key==="Escape")return close();
+      if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+        e.preventDefault();var o=[].slice.call(list.querySelectorAll(".opt")),i=o.indexOf(document.activeElement);
+        if(!o.length)return;i=e.key==="ArrowDown"?Math.min(i+1,o.length-1):i-1;(i<0?search:o[i]).focus();
+      }
+    });
+
+    /* Notification d'installation */
+    var banner=$("installBanner"),help=$("installHelp"),deferred=null,KEY="lc_install_dismissed";
+    var ua=navigator.userAgent,isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),isAndroid=/android/i.test(ua);
+    var standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+    function dismissed(){try{var t=+localStorage.getItem(KEY);return t&&Date.now()-t<3*864e5}catch(_){return false}}
+    function remember(){try{localStorage.setItem(KEY,Date.now())}catch(_){}}
+    function showBanner(){
+      if(standalone||dismissed()||banner.classList.contains("show"))return;
+      if(document.querySelector(".overlay.show,.picker.show"))return setTimeout(showBanner,4000);
+      banner.classList.add("show");
+    }
+    function hideBanner(){banner.classList.remove("show")}
+    window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;setTimeout(showBanner,2500)});
+    window.addEventListener("appinstalled",function(){hideBanner();deferred=null;remember()});
+    if(isIOS||isAndroid)setTimeout(showBanner,4500);
+    $("installLater").addEventListener("click",function(){hideBanner();remember()});
+    $("installYes").addEventListener("click",function(){
+      if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;hideBanner();remember()});return}
+      $("helpSteps").innerHTML=isIOS
+        ?'<li>Touchez le bouton <b>Partager</b> de Safari (carré avec une flèche).</li><li>Choisissez <b>Sur l’écran d’accueil</b>.</li><li>Touchez <b>Ajouter</b> pour terminer.</li>'
+        :'<li>Ouvrez le menu <b>⋮</b> de votre navigateur.</li><li>Touchez <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.</li><li>Confirmez pour terminer.</li>';
+      hideBanner();help.classList.add("show");
+    });
+    $("helpOk").addEventListener("click",function(){help.classList.remove("show");remember()});
+    if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+  })();
+  </script>
+</body>
+</html>
