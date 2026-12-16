@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D192B">
+  <title>LUCKYCASH — Accueil</title>
+  <style>
+    :root { --navy:#0D192B; --panel:#172840; --panel2:#203650; --gold:#FFC83D; --muted:#AAB7C8; --white:#F7F9FC; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--navy); color:var(--white); font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+    .app { width:min(100%,760px); margin:0 auto; padding:18px 16px 110px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; }
+    .brand { margin:0; color:var(--gold); font-size:clamp(21px,5vw,27px); font-weight:900; letter-spacing:1.2px; white-space:nowrap; }
+    .balance-area { display:flex; align-items:center; gap:9px; min-width:0; }
+    .add-button { width:34px; height:34px; border:0; border-radius:50%; display:grid; place-items:center; background:var(--gold); color:var(--navy); padding:0; cursor:pointer; box-shadow:0 4px 14px #ffc83d30; flex:0 0 auto; }
+    .balance { font-size:14px; font-weight:800; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .balance.loading { color:var(--muted); font-size:12px; }
+    .rule { height:1px; background:#34445A; margin:15px 0 25px; }
+    .section-heading { margin:0 0 7px; font-size:21px; font-weight:800; }
+    .section-subtitle { margin:0 0 18px; color:var(--muted); font-size:13px; }
+    .games { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .game-card { display:block; min-width:0; overflow:hidden; text-decoration:none; color:inherit; background:var(--panel); border:1px solid #2b4059; border-radius:16px; transition:transform .18s ease,border-color .18s ease; }
+    .game-card:hover { transform:translateY(-2px); border-color:#92752e; }
+    .game-card:focus-visible,.add-button:focus-visible,.nav a:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    .game-card.slot { grid-column:1 / -1; }
+    .game-art { display:block; width:100%; aspect-ratio:5/4; object-fit:cover; background:var(--panel2); }
+    .slot .game-art { aspect-ratio:16/7; }
+    .game-info { padding:13px 14px 15px; }
+    .game-name { margin:0 0 5px; font-size:16px; font-weight:850; letter-spacing:.35px; }
+    .game-description { margin:0 0 12px; color:#C3CDDA; font-size:12px; }
+    .play { color:var(--gold); font-size:12px; font-weight:850; letter-spacing:.55px; }
+    .nav { position:fixed; z-index:10; left:50%; bottom:0; transform:translateX(-50%); width:min(100%,760px); display:grid; grid-template-columns:repeat(3,1fr); align-items:end; padding:10px 10px calc(10px + env(safe-area-inset-bottom)); background:#101f34f7; border-top:1px solid #34445A; backdrop-filter:blur(14px); }
+    .nav a { position:relative; display:flex; flex-direction:column; align-items:center; gap:5px; color:var(--muted); text-decoration:none; font-size:11px; font-weight:650; letter-spacing:.2px; transition:color .2s; }
+    .nav a:hover { color:var(--white); }
+    .nav a.active { color:var(--gold); }
+    .nav a.active:not(.wallet)::before { content:""; position:absolute; top:-10px; width:28px; height:3px; border-radius:0 0 4px 4px; background:var(--gold); }
+    .nav svg { width:22px; height:22px; }
+    .nav .wallet { margin-top:-30px; }
+    .nav .orb { width:58px; height:58px; border-radius:50%; display:grid; place-items:center; color:#0D192B; background:linear-gradient(145deg,#ffe07a,#FFC83D 55%,#e9a914); border:5px solid #101f34; box-shadow:0 0 0 1px #34445A,0 8px 22px #ffc83d40; transition:transform .18s ease; }
+    .nav .orb svg { width:25px; height:25px; }
+    .nav .wallet:hover .orb { transform:translateY(-2px); }
+    .nav .wallet.active { color:var(--gold); }
+    .play { display:inline-flex; align-items:center; gap:6px; }
+    .play svg { width:13px; height:13px; }
+    .notice { margin-top:16px; color:var(--muted); font-size:11px; line-height:1.5; }
+    @media (max-width:380px) { .app { padding-left:12px; padding-right:12px; } .brand { font-size:20px; } .balance { font-size:12px; } .games { gap:10px; } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1 class="brand">LUCKYCASH</h1>
+      <div class="balance-area">
+        <button class="add-button" id="depositButton" type="button" aria-label="Ouvrir la page de recharge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="balance loading" id="balance">Chargement…</div>
+      </div>
+    </header>
+
+    <div class="rule"></div>
+
+    <section aria-labelledby="gamesTitle">
+      <h2 class="section-heading" id="gamesTitle">Découvrez nos jeux</h2>
+      <p class="section-subtitle">Choisissez votre jeu et tentez votre chance.</p>
+
+      <div class="games">
+        <a class="game-card" href="lucky-spin.html" aria-label="Ouvrir Lucky Spin">
+          <img class="game-art" src="spin.png" alt="Ambiance de jeu avec roue et lumière dorée" loading="lazy">
+          <div class="game-info">
+            <h3 class="game-name">LUCKY SPIN</h3>
+            <p class="game-description">La roue de la fortune</p>
+            <span class="play">JOUER <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="game-card" href="lucky-dice.html" aria-label="Ouvrir Lucky Dice">
+          <img class="game-art" src="dice.png" alt="Dés de jeu" loading="lazy">
+          <div class="game-info">
+            <h3 class="game-name">LUCKY DICE</h3>
+            <p class="game-description">Le défi des dés</p>
+            <span class="play">JOUER <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="game-card slot" href="lucky-slot.html" aria-label="Ouvrir Lucky Slot">
+          <img class="game-art" src="slot.png" alt="Machine à sous lumineuse" loading="lazy">
+          <div class="game-info">
+            <h3 class="game-name">LUCKY SLOT</h3>
+            <p class="game-description">Les machines à sous</p>
+            <span class="play">JOUER <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </section>
+    <p class="notice" id="status" role="status"></p>
+  </main>
+
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="active" href="accueil.html" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      Accueil
+    </a>
+    <a class="wallet" href="portefeuille.html">
+      <span class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
+      Portefeuille
+    </a>
+    <a href="profil.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      Profil
+    </a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+  <script>
+    const SUPABASE_URL = "https://eglyhdqyylhsnnwsqepq.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fqVta5v7mkA9HW6xCsQhQg_LFsDybcS";
+    const balanceElement = document.getElementById("balance");
+    const statusElement = document.getElementById("status");
+    const nf = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+    let loading = false;
+
+    document.getElementById("depositButton").addEventListener("click", () => {
+      window.location.href = "recharge.html";
+    });
+
+    function showBalance(text, isLoading) {
+      balanceElement.textContent = text;
+      balanceElement.classList.toggle("loading", !!isLoading);
+    }
+
+    let client = null;
+    try {
+      client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true }
+      });
+    } catch (e) {
+      console.error("Supabase non chargé :", e);
+    }
+
+    async function loadBalance() {
+      if (loading) return;
+      loading = true;
+      statusElement.textContent = "";
+      try {
+        if (!client) throw new Error("service indisponible");
+        const { data: { session }, error: sessionError } = await client.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!session) { window.location.replace("connexion.html"); return; }
+
+        const { data, error } = await client
+          .from("wallets")
+          .select("available_balance_xof")
+          .eq("user_id", session.user.id)
+          .maybeSingle();
+
+        if (error) {
+          const expired = error.code === "PGRST301" || /jwt/i.test(error.message || "");
+          if (expired) { await client.auth.signOut(); window.location.replace("connexion.html"); return; }
+          throw error;
+        }
+        showBalance(nf.format(Number(data?.available_balance_xof ?? 0)) + " XOF", false);
+      } catch (error) {
+        console.error("Erreur de chargement du solde :", error);
+        showBalance("Solde indisponible", false);
+        statusElement.textContent = "Impossible de charger le solde (" + (error.message || "erreur inconnue") + "). Vérifiez votre connexion puis actualisez la page.";
+      } finally {
+        loading = false;
+      }
+    }
+
+    loadBalance();
+    window.addEventListener("pageshow", (e) => { if (e.persisted) loadBalance(); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") loadBalance(); });
+    if (client) client.auth.onAuthStateChange((event) => { if (event === "SIGNED_OUT") window.location.replace("connexion.html"); });
+  </script>
+</body>
+</html>
