@@ -1,0 +1,14 @@
+LUCKYCASH — Page d'accueil
+
+Fichier : accueil.html
+
+Installation :
+- Placez accueil.html dans le même dossier que connexion.html.
+- La page lit la session Supabase existante et affiche available_balance_xof depuis la table wallets.
+- Le bouton + pointe vers recharge.html.
+- Les cartes de jeux pointent vers lucky-spin.html, lucky-dice.html et lucky-slot.html.
+- La navigation (icônes vectorielles, Portefeuille dans un cercle central) pointe vers portefeuille.html et profil.html.
+
+À noter :
+Les pages recharge.html, portefeuille.html, profil.html et les trois pages de jeu doivent être créées séparément si elles ne sont pas déjà présentes.
+La page d'accueil n'a pas été déployée ni testée sur le site en production.
