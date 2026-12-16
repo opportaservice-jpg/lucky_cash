@@ -1,4 +1,0 @@
-Page LUCKY SPIN LUCKYCASH
-Copier lucky-spin.html dans le même dossier que accueil.html, connexion.html et les autres pages.
-Chaque multiplicateur (2x, 3x, 5x, 7x, 10x, 20x) a sa propre mise indépendante ; la mise totale est la somme des mises.
-Le jeu réel est volontairement désactivé tant que les multiplicateurs et probabilités ne sont pas alignés dans le moteur Supabase.
