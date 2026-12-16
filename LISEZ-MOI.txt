@@ -1,0 +1,6 @@
+Page LUCKY SPIN LUCKYCASH
+Copier lucky-spin.html dans le même dossier que accueil.html, connexion.html et les autres pages.
+Le joueur choisit un ou plusieurs multiplicateurs ; chaque multiplicateur a sa propre mise indépendante.
+Un seul bouton : enregistre chaque mise (action "bet" de luckycash-game-engine), puis lance le tirage (action "draw").
+Le résultat vient uniquement du serveur ; la roulette ne fait que l'afficher.
+Tester d'abord avec de petites mises avant l'ouverture aux joueurs.
